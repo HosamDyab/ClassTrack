@@ -131,7 +131,7 @@ flowchart LR
 | Backend and database | Supabase, PostgreSQL, Row-Level Security |
 | AI services | Flask REST API, YOLOv8-Face, FaceNet-512, scikit-learn |
 | Project website | HTML, CSS, vanilla JavaScript (this repository) |
-| Deployment | GitHub Pages via GitHub Actions |
+| Deployment | GitHub Pages |
 
 ---
 
@@ -167,9 +167,7 @@ ClassTrack/
 │   ├── build-tutorial-data.py      # Regenerate tutorial data from screenshots
 │   ├── screen-copy.json            # Screen titles, descriptions, and tags
 │   └── README.md                   # Script usage guide
-└── .github/
-    └── workflows/
-        └── static.yml              # GitHub Pages deployment workflow
+└── docs/                           # Banner, animated tour and screens for this page
 ```
 
 ---
@@ -247,11 +245,7 @@ Then open `http://localhost:8080` in your browser.
 
 ## Deployment
 
-Pushes to the `main` branch automatically deploy to GitHub Pages via [`.github/workflows/static.yml`](.github/workflows/static.yml).
-
-After the first successful deployment, enable **GitHub Pages** in your repository settings (source: **GitHub Actions**) if it is not already active.
-
-If the deploy workflow fails with `Get Pages site failed`, open **Settings - Pages**, set **Build and deployment - Source** to **GitHub Actions**, save, then re-run the workflow from the **Actions** tab.
+GitHub Pages serves the `main` branch, so every push updates the website within a minute.
 
 ---
 
