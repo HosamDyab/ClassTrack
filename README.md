@@ -1,3 +1,5 @@
+![ClassTrack, attendance that is hard to cheat](docs/banner.webp)
+
 # ClassTrack
 
 **A Mobile System for Student Performance Monitoring and QR-Based Attendance**
@@ -16,6 +18,9 @@ ClassTrack is an end-to-end mobile platform built for Egyptian universities. It 
 ## Table of Contents
 
 - [Live Demo](#live-demo)
+- [One Lecture in 16 Seconds](#one-lecture-in-16-seconds)
+- [The App in Pictures](#the-app-in-pictures)
+- [How It Works](#how-it-works)
 - [Key Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Repository Structure](#repository-structure)
@@ -37,6 +42,73 @@ ClassTrack is an end-to-end mobile platform built for Egyptian universities. It 
 | Android APK | [Download on Google Drive](https://drive.google.com/uc?export=download&id=1TaLYGdnQyw1M7j2IPiaUg3SCQdIGWr0y) |
 | Graduation thesis (PDF) | [ClassTrack-Graduation-Project.pdf](assets/docs/ClassTrack-Graduation-Project.pdf) |
 | Mobile app source code | Private repository, available on request |
+
+---
+
+## One Lecture in 16 Seconds
+
+![Animated tour: the lecturer shows a QR code, the student scans it and passes the liveness check](docs/tour.webp)
+
+## The App in Pictures
+
+### Student
+
+| Sign in | Register once | Scan | Prove it | Look ahead |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/s-verify.webp" width="170" alt="Sign in: Fingerprint or face"> | <img src="docs/screens/s-face.webp" width="170" alt="Register once: Five photos"> | <img src="docs/screens/s-scan.webp" width="170" alt="Scan: The code of the lecturer"> | <img src="docs/screens/s-live.webp" width="170" alt="Prove it: Liveness check"> | <img src="docs/screens/s-grade.webp" width="170" alt="Look ahead: Predicted grade"> |
+| Fingerprint or face | Five photos | The code of the lecturer | Liveness check | Predicted grade |
+
+### Lecturer
+
+| Start | Show | Close | Export | Grade |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/f-start.webp" width="170" alt="Start: Course and duration"> | <img src="docs/screens/f-qr.webp" width="170" alt="Show: New code every 10 seconds"> | <img src="docs/screens/f-end.webp" width="170" alt="Close: List is complete"> | <img src="docs/screens/f-report.webp" width="170" alt="Export: PDF or Excel"> | <img src="docs/screens/f-weights.webp" width="170" alt="Grade: Weights are visible"> |
+| Course and duration | New code every 10 seconds | List is complete | PDF or Excel | Weights are visible |
+
+### Administration
+
+| Manage | Understand | Plan |
+|:---:|:---:|:---:|
+| ![Admin dashboard](docs/screens/a-home.webp) | ![Students by major and level](docs/screens/a-majors.webp) | ![Staff overview](docs/screens/a-staff.webp) |
+
+## How It Works
+
+### Attendance
+
+```mermaid
+sequenceDiagram
+    actor L as Lecturer
+    participant S as Supabase
+    actor T as Student
+    participant F as Face service
+    L->>S: Start session
+    loop Every 10 seconds
+        S-->>L: New signed QR token
+    end
+    T->>L: Scan the code
+    T->>F: Live face with a challenge
+    F-->>T: Same person, and alive
+    T->>S: Token and proof
+    alt Token valid and face verified
+        S-->>L: Present
+    else Expired or wrong face
+        S-->>T: Rejected
+    end
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph App[Flutter app]
+        U[Student, lecturer, assistant] --> O[(Encrypted SQLite queue)]
+    end
+    A[Admin portal] --> B
+    O -->|sync| B[Supabase]
+    B --> D[(PostgreSQL with Row-Level Security)]
+    U --> F[Flask: YOLOv8 and FaceNet-512]
+    B --> G[Flask: grade prediction]
+```
 
 ---
 
