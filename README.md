@@ -36,7 +36,7 @@ ClassTrack is an end-to-end mobile platform built for Egyptian universities. It 
 | Project website | [hosamdyab.github.io/ClassTrack](https://hosamdyab.github.io/ClassTrack/) |
 | Android APK | [Download on Google Drive](https://drive.google.com/uc?export=download&id=1TaLYGdnQyw1M7j2IPiaUg3SCQdIGWr0y) |
 | Graduation thesis (PDF) | [ClassTrack-Graduation-Project.pdf](assets/docs/ClassTrack-Graduation-Project.pdf) |
-| Mobile app source code | [Flutter project on GitHub](https://github.com/HosamDyab/A-Mobile-app-System-for-student-performance-monitoring-QR-code-based-Attendance/tree/the-final-version-of-our-graduation-project) |
+| Mobile app source code | Private repository, available on request |
 
 ---
 
@@ -185,7 +185,7 @@ If the deploy workflow fails with `Get Pages site failed`, open **Settings - Pag
 
 ## License
 
-This repository contains the ClassTrack graduation project website and documentation. The mobile application source code is maintained in a [separate repository](https://github.com/HosamDyab/A-Mobile-app-System-for-student-performance-monitoring-QR-code-based-Attendance/tree/the-final-version-of-our-graduation-project). For licensing or institutional deployment inquiries, contact the team.
+This repository contains the ClassTrack graduation project website and documentation. The mobile application source code is maintained in a separate private repository. For licensing or institutional deployment inquiries, contact the team.
 
 ---
 
